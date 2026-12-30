@@ -1,0 +1,20 @@
+---
+import Page from "./Page.astro";
+import { FEATURES } from "../lib/site";
+interface Props { title: string; description: string; heading: string; lead: string }
+const { title, description, heading, lead } = Astro.props;
+const i = FEATURES.findIndex(([, href]) => Astro.url.pathname.startsWith(href.slice(0, -1)));
+const next = FEATURES[(i + 1) % FEATURES.length];
+---
+<Page title={title} description={description}>
+  <section class="fhero">
+    <nav class="subnav" aria-label="Features">{FEATURES.map(([l, h], k) => <a href={h} aria-current={k === i ? "page" : undefined}>{l}</a>)}</nav>
+    <div class="duo">
+      <div class="stack"><h1>{heading}</h1><p class="lead">{lead}</p></div>
+      <slot name="screen" />
+    </div>
+  </section>
+  <slot />
+  <section class="band pink"><div class="stack"><h2>Free, open source and yours to run.</h2>
+    <div class="actions"><a class="btn" href="/install/">Install Arc Light</a><a class="btn ghost" href={next[1]}>Next: {next[0]}</a></div></div></section>
+</Page>

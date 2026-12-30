@@ -1,0 +1,59 @@
+---
+import Page from "../layouts/Page.astro"; import Code from "../components/Code.astro"; import { REPO, blob } from "../lib/site";
+---
+<Page title="Install" description="Install Arc Light free: run it with Docker on Linux, Windows or Mac, or build the desktop app for Apple Silicon Macs. Step-by-step commands.">
+  <section class="fhero"><div class="stack"><h1>Install Arc Light</h1><p class="lead">It's free, and there's nothing to sign up for. Use Docker on almost any computer, or build the Mac app, which needs no Docker.</p></div></section>
+  <section class="band tight"><div data-tabs>
+    <div class="tabs" role="tablist" aria-label="How to install" hidden>
+      <button type="button" role="tab" id="t-docker" aria-controls="docker" aria-selected="true">Docker</button>
+      <button type="button" role="tab" id="t-mac" aria-controls="mac" aria-selected="false" tabindex="-1">Mac app</button>
+    </div>
+    <div class="how" id="docker" role="tabpanel" aria-labelledby="t-docker">
+      <h2>With Docker</h2>
+      <div class="step"><div><h3>Before you start</h3><p>Install <a href="https://docs.docker.com/get-started/get-docker/">Docker</a> and Git, plus <code>make</code>, which most Linux and Mac computers have. On Windows, run these commands inside WSL.</p></div></div>
+      <div class="step"><div><h3>Get it and start it</h3><p>The first start builds the app, so give it a few minutes.</p></div><Code code={"git clone https://github.com/atelierlavee/arclight.git\ncd arclight\nmake up"} /></div>
+      <div class="step"><div><h3>Create your account</h3><p>Open this address on the same computer. The first account is the owner.</p></div><Code code="http://localhost:3000" /></div>
+      <div class="step"><div><h3>Add your folders</h3><p>Go to Settings → Library, choose where your videos are, and scan.</p></div></div>
+      <p><a class="more" href="/docs/install-docker/">Ports, folders and updates, in detail</a></p>
+    </div>
+    <div class="how" id="mac" role="tabpanel" aria-labelledby="t-mac">
+      <h2>On a Mac</h2>
+      <div class="step"><div><h3>Before you start</h3><p>You need a Mac with Apple Silicon (M1 or later), Git, Node 22, and Apple's command-line tools. There's no ready-made download yet, so you build the app once yourself.</p></div><Code code="xcode-select --install" /></div>
+      <div class="step"><div><h3>Build it</h3><p>This brings its own database and video tools. The first build takes the longest.</p></div><Code code={"git clone https://github.com/atelierlavee/arclight.git\ncd arclight\nnpm install\ncd desktop\nnpm install\nnpm run dist"} /></div>
+      <div class="step"><div><h3>Install it</h3><p>Open the <code>.dmg</code> in <code>desktop/out</code> and drag Arc Light to Applications. The app is unsigned, so macOS will question it the first time: right-click it and choose Open.</p></div></div>
+      <p><a class="more" href="/docs/install-mac/">The Mac app, in detail</a></p>
+    </div>
+  </div></section>
+  <section class="band raise"><div class="duo"><h2>Optional extras, whenever you like</h2><div class="ways" style="width:100%">
+    <a href="/docs/configuration/"><b>API keys</b><span>Details from StashDB and chapters from ThePornDB.</span><i aria-hidden="true">→</i></a>
+    <a href="/docs/local-ai/"><b>Local AI</b><span>Ask, search by meaning and visual search.</span><i aria-hidden="true">→</i></a>
+    <a href="/docs/phone-and-tv/"><b>Phone and TV</b><span>Watch anywhere on your home wifi.</span><i aria-hidden="true">→</i></a></div></div></section>
+  <section class="band"><div class="stack"><h2>Stuck?</h2><p class="lead">The <a href="/docs/questions/">questions page</a> covers the usual problems. If yours isn't there, <a href={`${REPO}/issues`}>open an issue on GitHub</a>. Please leave out anything from your real library. Developers can start with the <a href={blob("CONTRIBUTING.md")}>contributing guide</a>.</p></div></section>
+</Page>
+<style>
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:40px}.tabs[hidden]{display:none}
+  .tabs button{min-height:52px;padding:0 22px;border:0;background:none;color:var(--soft);font:inherit;font-weight:650;font-size:18px;cursor:pointer}.tabs button:hover{color:#fff}
+  .tabs [aria-selected=true]{color:#fff;box-shadow:inset 0 -3px var(--pink)}
+  .how{margin-bottom:56px}.how[hidden]{display:none}.how h2{margin-bottom:12px}
+  .step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px clamp(32px,6vw,88px);padding:30px 0;border-top:1px solid var(--line);align-items:start}.step p{color:var(--soft);margin-top:8px}
+  @media(max-width:860px){.step{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+  const box = document.querySelector("[data-tabs]")!;
+  const list = box.querySelector<HTMLElement>("[role=tablist]")!;
+  const tabs = [...list.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+  const show = (id: string) => tabs.forEach((t) => {
+    const on = t.getAttribute("aria-controls") === id;
+    t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")!)!.hidden = !on;
+  });
+  // Without JavaScript both ways are on the page, one after the other.
+  list.hidden = false;
+  const fromHash = () => show(location.hash === "#mac" ? "mac" : "docker");
+  fromHash();
+  addEventListener("hashchange", fromHash);
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { const id = t.getAttribute("aria-controls")!; show(id); history.replaceState(null, "", `#${id}`); });
+    t.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const other = tabs[(i + 1) % tabs.length]; other.click(); other.focus(); } });
+  });
+</script>

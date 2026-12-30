@@ -1,0 +1,20 @@
+---
+import Feature from "../../layouts/Feature.astro"; import Points from "../../components/Points.astro"; import Inbox from "../../components/screens/Inbox.astro";
+---
+<Feature title="Organise adult videos with StashDB" description="Arc Light fills in titles, dates, cast, studios, tags, covers and chapters from StashDB and ThePornDB, then keeps your adult video library in order with collections and series." heading="A place for every obsession." lead="New videos wait in the Inbox until you've checked them, so nothing half-finished turns up while you browse.">
+  <Inbox slot="screen" />
+  <section class="band raise"><div><h2>From a stray file to a finished page</h2>
+    <ol class="steps"><li><h3>Drop it in your folder</h3><p>Any name will do. Arc Light never guesses details from file names.</p></li><li><h3>Sync</h3><p>It looks the video up on StashDB and shows you the match. Skip a wrong one, or fix any detail by hand.</p></li><li><h3>Mark it done</h3><p>It joins the library. If you've allowed it, the file is renamed to match, and you can edit that name first.</p></li></ol></div></section>
+  <section class="band"><div><h2>Then arrange it your way</h2>
+    <Points items={[
+      ["Muses and studios", "Performers are called muses here. Each has a page with photos, a career timeline and everyone they've worked with. Studios group into their networks."],
+      ["Tags in families", "A broad tag covers its narrower ones, and two spellings can count as one."],
+      ["Collections", "Pick videos by hand, or set rules, such as a tag, a muse or a rating, and let the collection keep itself up to date."],
+      ["Ratings and favourites", "One to five stars with a single key. Every change offers an undo."],
+      ["Series and categories", "Related scenes in order, and broad shelves filed by studio."],
+      ["Photos", "Folders of images become albums. Photos beside a video become its gallery, with a slideshow and zoom."],
+      ["Private notes", "On any video or muse, seen only by your profile, and searchable for muses."],
+      ["Recognised by content", "Rename or move a file and it keeps its ratings, tags, notes and history."],
+    ]} />
+    <p class="note" style="margin-top:28px">Sync needs a free API key of your own from StashDB, and chapters need one from ThePornDB. Without them, you fill in details by hand and everything else still works.</p></div></section>
+</Feature>

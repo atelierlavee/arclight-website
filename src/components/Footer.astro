@@ -1,0 +1,20 @@
+---
+import Wordmark from "./Wordmark.astro";
+import { FEATURES, REPO, blob } from "../lib/site";
+---
+<footer class="foot">
+  <div class="inner">
+    <div class="about">
+      <Wordmark size="2.5rem" />
+      <p>A private, self-hosted organiser and player for an adult video collection. For adults 18+.</p>
+    </div>
+    <nav aria-label="Features"><h2>Features</h2>{FEATURES.map(([l, h]) => <a href={h}>{l}</a>)}</nav>
+    <nav aria-label="Get started"><h2>Get started</h2>
+      <a href="/install/">Install</a><a href="/docs/">Documentation</a><a href="/docs/shortcuts/">Keyboard shortcuts</a><a href="/docs/questions/">Questions</a>
+    </nav>
+    <nav aria-label="Project"><h2>Project</h2>
+      <a href={REPO}>GitHub</a><a href="/community/">Community</a><a href={blob("SECURITY.md")}>Security</a><a href={blob("LICENSE")}>Apache 2.0 licence</a>
+    </nav>
+  </div>
+  <p class="fine">Copyright 2026 atelierlavee. This site sets no cookies and has no trackers. Every title and name in its pictures is made up.</p>
+</footer>

@@ -1,0 +1,18 @@
+---
+import App from "./App.astro"; import Cover from "../Cover.astro"; import { VIDEOS } from "../../lib/covers";
+---
+<App label="Ask: a question about the library, answered with two videos, and an action waiting to be confirmed" bar={false}>
+  <div class="body chat">
+    <p class="you">Something with Runa V. I haven't finished, under 45 minutes</p>
+    <div class="it"><p>You have one, stopped at 11:20. There's also one you haven't opened.</p>
+      {[VIDEOS[1], VIDEOS[5]].map((v, i) => <div class="hit"><Cover scene={v.scene} light={v.light} /><span><b>{v.title}</b><small>Runa V. · {v.studio} · {v.time}</small></span><em>{i ? "New" : "Resume"}</em></div>)}
+    </div>
+    <p class="you">Queue both</p>
+    <div class="it confirm"><p>Add 2 videos to the queue?</p><div class="tags"><span class="tag on">Add</span><span class="tag">Cancel</span></div></div>
+  </div>
+</App>
+<style>
+  .chat{display:grid;gap:1.1em;padding:2em}.chat p{margin:0}.you{justify-self:end;background:#ff2d95;color:#17000b;font-weight:600;padding:.7em 1.1em;border-radius:1em 1em .2em 1em;max-width:80%}
+  .it{background:#ffffff10;border-radius:1em 1em 1em .2em;padding:1.1em;width:88%;display:grid;gap:.8em}
+  .hit{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:1em;align-items:center}.hit :global(.cover){aspect-ratio:16/10}.hit b,.hit small{display:block}.hit small{color:#a99ba7}.hit em{font-style:normal;color:#ff7db9;font-weight:600}
+</style>

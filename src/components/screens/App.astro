@@ -1,0 +1,13 @@
+---
+/** The frame every drawn screen sits in. `label` is what a screen reader hears instead of the drawing. */
+import Wordmark from "../Wordmark.astro";
+interface Props { label: string; tab?: string; bar?: boolean; live?: boolean; id?: string }
+const { label, tab = "", bar = true, live = false, id } = Astro.props;
+const tabs = ["Home", "Feed", "Library", "Muses", "Channels", "Inbox"];
+---
+<div class="screen" id={id} role={live ? "group" : "img"} aria-label={label}>
+  <div class="app" aria-hidden={live ? undefined : "true"}>
+    {bar && <div class="bar" aria-hidden="true"><Wordmark />{tabs.map((t) => <em class:list={{ on: t === tab }}>{t}</em>)}<span class="find">Search or ask</span></div>}
+    <slot />
+  </div>
+</div>

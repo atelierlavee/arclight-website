@@ -1,0 +1,19 @@
+---
+import Wordmark from "./Wordmark.astro";
+import { NAV, REPO } from "../lib/site";
+const path = Astro.url.pathname;
+---
+<header class="top">
+  <a class="home" href="/"><Wordmark /></a>
+  <nav aria-label="Main">
+    {NAV.map(([label, href]) => <a href={href} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</a>)}
+  </nav>
+  <a class="btn small" href={REPO}>View on GitHub</a>
+  <details class="menu">
+    <summary>Menu</summary>
+    <nav aria-label="Menu">
+      {NAV.map(([label, href]) => <a href={href} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</a>)}
+      <a href={REPO}>View on GitHub</a>
+    </nav>
+  </details>
+</header>

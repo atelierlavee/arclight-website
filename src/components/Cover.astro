@@ -1,0 +1,6 @@
+---
+import { cover, type Scene } from "../lib/covers";
+interface Props { scene: Scene; light?: number; class?: string }
+const { scene, light = 0, class: cls } = Astro.props;
+---
+<div class:list={["cover", cls]} set:html={cover(scene, light)} />

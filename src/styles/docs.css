@@ -1,0 +1,9 @@
+/* Starlight in Arc Light's colours. */
+:root{--sl-font:"Inter Variable",Inter;--sl-color-accent-low:#3d0b28;--sl-color-accent:#d81b7a;--sl-color-accent-high:#ff9dcb;
+  --sl-color-white:#fff;--sl-color-gray-1:#efe7ed;--sl-color-gray-2:#c4b6c2;--sl-color-gray-3:#a898a6;--sl-color-gray-4:#6b566a;--sl-color-gray-5:#3a2c39;--sl-color-gray-6:#1d141d;--sl-color-black:#0c070c;
+  --sl-text-body:1.03rem;--sl-line-height:1.7}
+h1,h2,h3{letter-spacing:-.03em}h1#_top{font-weight:800}
+.sl-markdown-content table{display:table;width:100%}
+.sl-markdown-content td:first-child{min-width:8.5rem}
+kbd{background:#2d212d;border:1px solid #57445a;border-bottom-width:2px;border-radius:5px;padding:.08em .45em;font:600 .86em var(--sl-font);white-space:nowrap}
+@media(max-width:640px){.sl-markdown-content table{font-size:.92rem}.sl-markdown-content table code{overflow-wrap:anywhere}}

@@ -1,0 +1,45 @@
+---
+import Page from "../layouts/Page.astro";
+import Home from "../components/screens/Home.astro"; import Inbox from "../components/screens/Inbox.astro";
+import Player from "../components/screens/Player.astro"; import Mood from "../components/screens/Mood.astro";
+import Find from "../components/screens/Find.astro"; import Discreet from "../components/screens/Discreet.astro";
+import { REPO } from "../lib/site";
+---
+<Page home title="Arc Light: private, self-hosted organiser for your adult video collection" description="Arc Light is a free, open-source app that turns your folders of adult videos into a private library: browse, search and watch at home. Runs on your own Mac or in Docker.">
+  <section class="hero">
+    <div class="words">
+      <h1>Your desires deserve a private library.</h1>
+      <div class="stack">
+        <p class="lead">Arc Light is a free app that organises the adult videos you already have, and plays them beautifully. It runs on your own computer, and nothing in your collection is ever uploaded.</p>
+        <div class="actions"><a class="btn" href="/install/">Install Arc Light</a><a class="btn ghost" href={REPO}>View on GitHub</a></div>
+      </div>
+    </div>
+    <div class="stage"><Home /></div>
+  </section>
+
+  <section class="band raise"><div class="duo">
+    <div class="stack"><h2>Name nothing. Know everything.</h2><p class="lead">Drop in a file called anything at all. One Sync matches it on StashDB and fills in the title, date, studio, cast, tags, cover and chapters. You check the match before it's saved.</p><a class="more" href="/features/organise/">How organising works</a></div>
+    <Inbox /></div></section>
+
+  <section class="band"><div class="duo flip">
+    <div class="stack"><h2>Straight to the part you came for.</h2><p class="lead">Chapters named by what happens in them, a jump past the talking, and a seek bar that remembers what you replay. Cut the bits you never want to see again; the file itself is never touched.</p><a class="more" href="/features/watch/">Inside the player</a></div>
+    <Player /></div></section>
+
+  <section class="band raise"><div class="duo">
+    <div class="stack"><h2>It learns what you go back to.</h2><p class="lead">Tell it tonight's mood and it picks from your own library, with the reason beside each one. What it learns stays with your profile.</p><a class="more" href="/features/discover/">Ways to discover</a></div>
+    <Mood /></div></section>
+
+  <section class="band"><div class="duo flip">
+    <div class="stack"><h2>Describe the moment. It finds it.</h2><p class="lead">With local AI switched on, search by what the picture shows and land on the exact second. The models run on your machine, so nobody else sees what you look for.</p><a class="more" href="/features/search/">Ask and search</a></div>
+    <Find /></div></section>
+
+  <section class="band raise"><div class="duo">
+    <div class="stack"><h2>Nobody else's business.</h2><p class="lead">PINs for each profile, a lock with Touch ID, a decoy password, and one shortcut that blurs everything. Flip the switch and see.</p><a class="more" href="/features/privacy/">Everything that keeps it private</a></div>
+    <Discreet /></div></section>
+
+  <section class="band pink"><div class="stack">
+    <h2>Three steps, and it's yours.</h2>
+    <p class="lead">Install it, add your folders, and let it scan. Your videos stay where they are.</p>
+    <div class="actions"><a class="btn" href="/install/">Install Arc Light</a><a class="btn ghost" href="/docs/first-steps/">Read the first steps</a></div>
+  </div></section>
+</Page>

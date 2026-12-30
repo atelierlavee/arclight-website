@@ -1,0 +1,19 @@
+---
+import Page from "../layouts/Page.astro"; import Points from "../components/Points.astro"; import { REPO, blob } from "../lib/site";
+---
+<Page title="Community" description="Arc Light is open source under Apache 2.0. Report a bug, suggest a feature, contribute code or read how the project works on GitHub.">
+  <section class="fhero"><div class="duo"><h1>Built in the open. Used in private.</h1><div class="stack"><p class="lead">Arc Light's code is on GitHub under the Apache 2.0 licence. Read it, run it, change it, and help make it better.</p><a class="btn" href={REPO}>View on GitHub</a></div></div></section>
+  <section class="band tight"><div class="ways">
+    <a href={`${REPO}/issues/new/choose`}><b>Report a bug</b><span>Open an issue and say what happened. Use made-up names, and never include real media, file names or screenshots of your library.</span><i aria-hidden="true">→</i></a>
+    <a href={`${REPO}/issues/new/choose`}><b>Suggest a feature</b><span>Tell us what's missing, and what you'd use it for.</span><i aria-hidden="true">→</i></a>
+    <a href={blob("CONTRIBUTING.md")}><b>Write some code</b><span>The contributing guide has the setup, the tests and what a good pull request looks like.</span><i aria-hidden="true">→</i></a>
+    <a href={blob("docs/ARCHITECTURE.md")}><b>See how it works</b><span>The architecture guide walks through the server, the player, the taste engine and local AI.</span><i aria-hidden="true">→</i></a>
+    <a href={blob("SECURITY.md")}><b>Report a security problem</b><span>Privately, please, from the repository's Security tab and not in a public issue.</span><i aria-hidden="true">→</i></a>
+  </div></section>
+  <section class="band raise"><div><h2>What won't change</h2><Points items={[
+    ["Originals stay safe", "Arc Light never writes over a video, or saves a converted copy beside it."],
+    ["Nothing phones home", "No analytics, no telemetry, and no outside service unless you've added a key for it."],
+    ["Made for one household", "One account, with profiles for the people who share it. It isn't a hosting service."],
+    ["Your edits win", "Anything you change by hand survives the next scan."],
+  ]} /><p class="note" style="margin-top:28px">Everyone taking part follows the <a href={blob("CODE_OF_CONDUCT.md")}>code of conduct</a>.</p></div></section>
+</Page>

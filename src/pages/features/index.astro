@@ -1,0 +1,20 @@
+---
+import Page from "../../layouts/Page.astro"; import Points from "../../components/Points.astro"; import Channels from "../../components/screens/Channels.astro";
+import { FEATURES } from "../../lib/site";
+const text = ["An Inbox for new files, details from StashDB, and tags, collections, series and albums to arrange them.", "A player with chapters, Skip to the action, Your cut, even volume and casting.", "Picks that follow your taste and mood, a map of the whole library, live channels and a feed of who you follow.", "A local assistant that knows your library, and search by what a picture shows.", "Profiles, locks, discreet mode, a decoy password and nothing uploaded."];
+---
+<Page title="Features" description="Everything Arc Light does: organise adult videos with StashDB, watch with chapters and smart skipping, discover by mood, search with local AI, and keep it all private.">
+  <section class="fhero"><div class="duo">
+    <div class="stack"><h1>Everything you want from your collection.</h1><p class="lead">Arc Light is made for one job: keeping an adult library, and enjoying it. Here's what's inside.</p></div>
+    <Channels /></div></section>
+  <section class="band tight"><div class="ways">{FEATURES.map(([l, h], i) => <a href={h}><b>{l}</b><span>{text[i]}</span><i aria-hidden="true">→</i></a>)}</div></section>
+  <section class="band raise"><div><h2>And the basics, done properly</h2>
+    <Points items={[
+      ["Your files stay put", "Arc Light looks at your folders where they are. It never moves, uploads or deletes a video. Renaming a file when you finish it in the Inbox is optional."],
+      ["Plays any format", "What your browser can't play is converted as you watch, without touching the original."],
+      ["On every screen at home", "Open it on a phone, tablet or TV over your own wifi, or cast to Chromecast and AirPlay."],
+      ["Works from the keyboard", "Nearly everything has a key. The <a href='/docs/shortcuts/'>full list</a> is in the docs."],
+      ["Several drives", "Unplug a drive and its videos show as missing, not forgotten. They return as they were."],
+      ["One-file backups", "Save the database and your uploaded images as a single file, and restore from it any time."],
+    ]} /></div></section>
+</Page>

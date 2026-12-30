@@ -1,0 +1,17 @@
+---
+import App from "./App.astro"; import Cover from "../Cover.astro";
+const fields = [["Title", "Room nine"], ["Released", "14 March 2025"], ["Studio", "Velvet Hour"], ["Muses", "Runa V., Marit K."], ["Tags", "Hotel, Lingerie, Slow"], ["Chapters", "6 found"]];
+---
+<App label="The Inbox: a file with a meaningless name, and the title, date, studio, muses, tags and chapters that Sync found for it" tab="Inbox">
+  <div class="body in">
+    <div><p class="was">vid_0093_final(2).mp4</p><Cover scene="doorway" light={2} /><p class="name">Becomes<br /><b>[Velvet Hour] Runa V., Marit K. - 03.14.2025 - Room nine.mp4</b></p></div>
+    <div><h4>Match found on StashDB</h4><dl>{fields.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl><div class="tags"><span class="tag on">Save and mark done</span><span class="tag">Not this one</span></div></div>
+  </div>
+</App>
+<style>
+  .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2em;padding:2em}
+  .in :global(.cover){aspect-ratio:16/10}.was{font-family:ui-monospace,Menlo,monospace;color:#a99ba7;margin:0 0 .8em;text-decoration:line-through}
+  .name{margin:1em 0 0;color:#a99ba7;overflow-wrap:anywhere}.name b{color:#fff;font-weight:600}
+  dl{margin:0 0 1.4em}dl div{display:grid;grid-template-columns:6.5em minmax(0,1fr);padding:.62em 0;border-top:1px solid #ffffff17}dt{color:#a99ba7}dd{margin:0;font-weight:600}
+  @container(max-width:560px){.in{grid-template-columns:minmax(0,1fr)}}
+</style>

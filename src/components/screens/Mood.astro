@@ -1,0 +1,24 @@
+---
+/** Works: picking a mood changes the picks. */
+import App from "./App.astro"; import Cover from "../Cover.astro"; import { VIDEOS } from "../../lib/covers";
+const moods: [string, number[]][] = [["Slow & sensual", [2, 5, 0]], ["Quickie", [5, 3, 1]], ["Late and loud", [4, 6, 7]]];
+const why = [["You rated her last three five stars", "You always finish Low Lamp", "You came back to it twice"], ["Under 20 minutes", "Short, and never opened", "Your fire mark is early"], ["Five fire marks", "Matches your busiest nights", "You follow Ilka D."]];
+---
+<App label="Tonight's mood: choose one and the picks change" live>
+  <div class="body" data-moods>
+    <div class="tags pick" role="group" aria-label="Tonight's mood">{moods.map(([m], i) => <button type="button" class:list={["tag", { on: i === 0 }]} aria-pressed={i === 0 ? "true" : "false"}>{m}</button>)}</div>
+    {moods.map(([, ids], i) => <div class="set" hidden={i > 0}>{ids.map((id, k) => <div class="tile"><Cover scene={VIDEOS[id].scene} light={VIDEOS[id].light} /><b>{VIDEOS[id].title}</b><small>{why[i][k]}</small></div>)}</div>)}
+  </div>
+</App>
+<style>
+  .pick{margin-bottom:1.5em}.pick button{border:0;color:inherit;font:inherit;font-size:max(1em,14px);min-height:44px;cursor:pointer}.pick button.on{color:#17000b;font-weight:650}
+  .set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em}.set[hidden]{display:none}.set small{display:block}
+</style>
+<script>
+  for (const box of document.querySelectorAll("[data-moods]")) {
+    const tabs = [...box.querySelectorAll("button")], sets = [...box.querySelectorAll<HTMLElement>(".set")];
+    tabs.forEach((tab, i) => tab.addEventListener("click", () => {
+      tabs.forEach((t, k) => { t.classList.toggle("on", k === i); t.setAttribute("aria-pressed", String(k === i)); sets[k].hidden = k !== i; });
+    }));
+  }
+</script>

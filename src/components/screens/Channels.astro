@@ -1,0 +1,17 @@
+---
+import App from "./App.astro"; import Cover from "../Cover.astro";
+const list = [["2", "Favourites", "The long curtain"], ["3", "Unwatched", "Night swim"], ["4", "Velvet Hour", "Upstairs, quietly"], ["5", "Runa V.", "Eleventh floor"]];
+---
+<App label="Channels: a video already playing, with a list of the other channels beside it" tab="Channels">
+  <div class="tv"><Cover scene="city" light={1} /><div class="no">5</div>
+    <div class="now"><b>Eleventh floor</b><span>Runa V. channel · started 12 minutes ago</span></div>
+    <div class="list">{list.map(([n, c, t], i) => <div class:list={{ on: i === 3 }}><b>{n}</b><span>{c}<small>{t}</small></span></div>)}</div>
+  </div>
+</App>
+<style>
+  .tv{position:relative;aspect-ratio:16/8.8}.tv>:global(.cover){position:absolute;inset:0;border-radius:0}.no{position:absolute;left:.45em;top:.2em;font-size:5em;font-weight:800;letter-spacing:-.05em;color:#fff}
+  .now{position:absolute;left:1.8em;bottom:1.6em}.now b{display:block;font-size:1.8em;letter-spacing:-.03em}.now span{color:#e6dae3}
+  .list{position:absolute;right:1.2em;top:1.2em;bottom:1.2em;width:17em;background:#0d080ee6;border-radius:.7em;padding:.7em;display:grid;align-content:center;gap:.3em}
+  .list div{display:grid;grid-template-columns:2em minmax(0,1fr);padding:.7em;border-radius:.5em}.list small{display:block;color:#a99ba7}.list .on{background:#ff2d95;color:#17000b}.list .on small{color:#3b0320}
+  @container(max-width:560px){.tv{aspect-ratio:16/11}.list{width:13em}.now span{display:none}}
+</style>

@@ -1,0 +1,16 @@
+---
+/** Works: the switch blurs the covers, as Discreet mode does. */
+import App from "./App.astro"; import Cover from "../Cover.astro"; import { VIDEOS } from "../../lib/covers";
+---
+<App label="Discreet mode: a switch that blurs every cover" live>
+  <div class="body" data-discreet>
+    <label class="flip"><input type="checkbox" role="switch" id="discreet" /><i aria-hidden="true"></i><span>Discreet mode</span></label>
+    <div class="tiles" aria-hidden="true">{VIDEOS.map((v) => <div class="tile"><Cover scene={v.scene} light={v.light} /><b>{v.title}</b><small>{v.muse}</small></div>)}</div>
+  </div>
+</App>
+<style>
+  .flip{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-bottom:1em;cursor:pointer;font-size:max(1.1em,16px);font-weight:650}
+  .flip input{position:absolute;opacity:0}.flip i{width:52px;height:30px;border-radius:30px;background:#57445a;position:relative;transition:background .2s}.flip i::after{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:#fff;transition:left .2s}
+  .flip input:checked+i{background:#ff2d95}.flip input:checked+i::after{left:25px}.flip input:focus-visible+i{outline:2px solid #ff7db9;outline-offset:3px}
+  [data-discreet]:has(input:checked) :global(.cover svg){filter:blur(16px) saturate(.5)}
+</style>

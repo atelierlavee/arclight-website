@@ -1,0 +1,23 @@
+---
+import App from "./App.astro"; import Cover from "../Cover.astro"; import { VIDEOS } from "../../lib/covers";
+const row = [VIDEOS[1], VIDEOS[3], VIDEOS[4], VIDEOS[6], VIDEOS[5], VIDEOS[7], VIDEOS[2], VIDEOS[0]];
+---
+<App label="Arc Light's Home: one large pick for tonight, and rows of videos below it" tab="Home">
+  <div class="feature">
+    <Cover scene="curtain" light={0} />
+    <div class="say"><h4>Made for tonight</h4><strong>The long curtain</strong><p>Because you keep going back to Sabeth O.</p>
+      <div class="tags"><span class="tag on">Play</span><span class="tag">Watch Later</span></div></div>
+    <div class="mood tags"><span class="tag on">Slow &amp; sensual</span><span class="tag">Quickie</span><span class="tag">Solo</span></div>
+  </div>
+  <div class="body"><h4>Freshly unwrapped</h4>
+    <div class="tiles">{row.map((v) => <div class="tile"><Cover scene={v.scene} light={v.light} /><b>{v.title}</b><small>{v.muse} · {v.time}</small></div>)}</div>
+  </div>
+</App>
+<style>
+  .feature{position:relative;height:23em}.feature :global(.cover){position:absolute;inset:0;border-radius:0}
+  .feature::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b060bf0 0,#0b060b99 38%,transparent 70%)}
+  .say{position:absolute;z-index:1;left:2em;bottom:1.8em;max-width:30em}.say h4{color:#ff9dcb}
+  .say strong{font-size:3.4em;font-weight:800;letter-spacing:-.045em;line-height:1}.say p{margin:.8em 0 1.1em;color:#e6dae3}
+  .mood{position:absolute;z-index:1;right:1.5em;top:1.3em}.mood .tag:not(.on){background:#0b060bb0}
+  @container(max-width:560px){.say strong{font-size:2.4em}.mood .tag:nth-child(n+2){display:none}}
+</style>

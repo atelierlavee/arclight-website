@@ -1,0 +1,15 @@
+---
+import Feature from "../../layouts/Feature.astro"; import Points from "../../components/Points.astro"; import Find from "../../components/screens/Find.astro"; import Ask from "../../components/screens/Ask.astro";
+---
+<Feature title="Search adult videos with local AI" description="Find the exact moment by describing what the picture shows, and ask questions about your library. Arc Light's AI is optional and runs on your own computer through Ollama." heading="Describe the moment. It finds it." lead="Search inside your videos and photos by what the picture shows, and land on the second it happens. Pick a search.">
+  <Find slot="screen" />
+  <section class="band raise"><div class="duo flip"><div class="stack"><h2>Ask, as you'd ask a person</h2><p class="lead">Press the search shortcut, then Tab. Ask about your library or StashDB, or have it queue videos, build a collection or set a mood. It always checks with you before changing anything.</p></div><Ask /></div></section>
+  <section class="band"><div><h2>Follow the thread</h2>
+    <Points items={[
+      ["More like this moment", "Press V in the player to see moments in other videos that look like the one on screen."],
+      ["From photo to video", "Open a photo and jump to the moment in its video that looks most like it."],
+      ["Search by meaning", "Look for an idea rather than an exact title, and get more like a video you enjoyed."],
+      ["It remembers what you tell it", "Say “remember that…” in Ask, confirm it, and every later chat knows. Change or delete it whenever you like."],
+    ]} /></div></section>
+  <section class="band raise"><div class="duo"><h2>The AI stays home too</h2><div class="stack"><p class="lead">Ask and search by meaning use Ollama, a free program that runs AI models on your own machine. Visual search uses a small model that Arc Light downloads once, about 90 MB. Your questions, photos and videos aren't sent to an AI company.</p><p class="lead">It's off until you turn it on, and everything else works without it.</p><a class="more" href="/docs/local-ai/">Set up local AI</a></div></div></section>
+</Feature>

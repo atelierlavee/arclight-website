@@ -1,0 +1,31 @@
+---
+import App from "./App.astro"; import Cover from "../Cover.astro";
+const heat = [2, 3, 3, 4, 6, 9, 12, 10, 8, 11, 17, 22, 19, 14, 12, 18, 26, 31, 27, 18, 11, 7, 4, 2];
+const curve = "M0 34" + heat.map((h, i) => `L${(i * 100) / 23} ${34 - h}`).join("") + "L100 34Z";
+const parts = [["Arrival", "window", 0], ["The hallway", "doorway", 2], ["Lamp light", "lamp", 2], ["The curtain", "curtain", 0], ["Afterwards", "city", 1]] as const;
+---
+<App label="The player: a video part way through, with a seek bar that shows its most watched parts, a Skip to the action button and a row of chapters" bar={false}>
+  <div class="film"><Cover scene="window" light={0} />
+    <div class="head"><b>After the last train</b><span>Low Lamp · Odile M.</span></div>
+    <span class="tag jump">Skip to the action · 6:42</span>
+    <div class="ctl">
+      <svg viewBox="0 0 100 34" preserveAspectRatio="none"><path d={curve} fill="#ff2d95" opacity=".6" /></svg>
+      <div class="seek"><i class="cut"></i><i class="done"></i><i class="fire" style="left:47%"></i><i class="fire" style="left:73%"></i><i class="dot"></i></div>
+      <div class="time"><span>11:58 / 34:12</span><span>Your cut on</span></div>
+    </div>
+  </div>
+  <div class="chap">{parts.map(([t, s, l], i) => <div class:list={["tile", { on: i === 2 }]}><Cover scene={s} light={l} /><b>{t}</b></div>)}</div>
+</App>
+<style>
+  .film{position:relative;aspect-ratio:16/8.6}.film>:global(.cover){position:absolute;inset:0;border-radius:0}
+  .film::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,transparent 25% 60%,#000d)}
+  .head,.jump,.ctl{position:absolute;z-index:1}.head{left:1.6em;top:1.3em}.head b{display:block;font-size:1.5em;letter-spacing:-.02em}.head span{color:#e6dae3}
+  .jump{right:1.6em;bottom:8.2em;background:#fff;color:#111;font-weight:650;padding:.6em 1.1em;border-radius:.5em}
+  .ctl{left:1.6em;right:1.6em;bottom:1.1em}.ctl svg{width:100%;height:3.6em}
+  .seek{height:.42em;background:#ffffff4a;position:relative;border-radius:1em}.seek i{position:absolute;top:0;height:100%}
+  .done{left:0;width:35%;background:#ff2d95;border-radius:1em}.cut{left:4%;width:9%;background:repeating-linear-gradient(90deg,#000 0 .25em,#fff8 .25em .5em);z-index:1}
+  .seek .fire{width:.62em;height:.62em;top:-.1em;border-radius:50%;background:#ffc46b;box-shadow:0 0 .6em #ff9d2d}.seek .dot{left:34.4%;width:1.1em;height:1.1em;top:-.34em;border-radius:50%;background:#fff}
+  .time{display:flex;justify-content:space-between;margin-top:.8em;color:#e6dae3}
+  .chap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8em;padding:1.1em 1.6em 1.4em}.chap .on b{color:#ff7db9}.chap .on :global(.cover){outline:.18em solid #ff2d95}
+  @container(max-width:560px){.film{aspect-ratio:16/11}.chap{grid-template-columns:repeat(3,minmax(0,1fr))}.chap .tile:nth-child(n+4){display:none}}
+</style>

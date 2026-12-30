@@ -1,0 +1,24 @@
+---
+import Feature from "../../layouts/Feature.astro"; import Points from "../../components/Points.astro"; import Player from "../../components/screens/Player.astro";
+---
+<Feature title="A video player made for adult scenes" description="Chapters by position, Skip to the action, parts you never want to see cut out, even volume, watermark cropping and casting: the player inside Arc Light." heading="Pick up where the pleasure stopped." lead="A full-page player that remembers your place, knows its way around a scene, and stays out of the way.">
+  <Player slot="screen" />
+  <section class="band raise"><div><h2>It gets to the point</h2>
+    <Points items={[
+      ["Skip to the action", "One button jumps past the talking to first contact. Or start every video there."],
+      ["Chapters", "A row of frames follows playback. They come from ThePornDB, or are read from the picture and named by position where it's sure."],
+      ["Most watched", "The seek bar draws a curve of the parts you return to. Before you've replayed anything, it guesses the best part."],
+      ["Fire marks", "Press one key when a moment is hot. Marks glow on the seek bar and lead your Best bits."],
+    ]} /></div></section>
+  <section class="band"><div><h2>The video, your way. The file, untouched.</h2>
+    <Points items={[
+      ["Your cut", "Mark a part you never want to see and it's skipped from then on. Each profile keeps its own cuts."],
+      ["Even volume", "Every video plays at about the same loudness, so nothing blasts after a quiet scene."],
+      ["Hide logo", "Crops a studio's corner watermark off as you watch. Nothing is blurred or stretched."],
+      ["Picture", "Brighten a dark scene, or set brightness, contrast and colour. Each video remembers its own."],
+      ["Sharpen", "Makes 480p and 720p videos look crisper full screen. Off until you want it."],
+      ["Subtitles", "Picks up subtitle files that sit beside a video."],
+      ["Queue and mini player", "Line up what's next, and keep watching in the corner while you browse."],
+      ["Casting", "Send a video to a Chromecast or AirPlay TV."],
+    ]} /></div></section>
+</Feature>

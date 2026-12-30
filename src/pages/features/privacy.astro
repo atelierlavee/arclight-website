@@ -1,0 +1,28 @@
+---
+import Feature from "../../layouts/Feature.astro"; import Points from "../../components/Points.astro"; import Discreet from "../../components/screens/Discreet.astro"; import { blob } from "../../lib/site";
+---
+<Feature title="A private adult video library" description="How Arc Light keeps an adult video collection private: it runs on your own computer, uploads nothing, and adds locks, discreet mode, a decoy password and private viewing." heading="Some pleasures are better kept private." lead="Arc Light runs on your computer, not ours. There's no company account, and no analytics. Then come the locks.">
+  <Discreet slot="screen" />
+  <section class="band raise"><div><h2>Someone's coming</h2>
+    <Points items={[
+      ["Discreet mode", "<code>Ctrl/Cmd + Shift + H</code> blurs every image at once. Turning it off can ask for your password."],
+      ["Panic key", "Press Esc twice to lock. The Mac app has a shortcut that works from any other app."],
+      ["It says Focus", "The browser tab and the sign-in page look like an ordinary focus timer."],
+      ["Decoy password", "A second password opens a working timer in place of your library."],
+      ["Headphones guard", "If your headphones disconnect, playback pauses and mutes before the speakers take over."],
+      ["Blank when shared", "On the Mac app, the window is blank in screen shares, screenshots and recordings."],
+    ]} /></div></section>
+  <section class="band"><div><h2>Kept apart, or not kept at all</h2>
+    <Points items={[
+      ["Profiles with PINs", "Everyone has their own history, lists and settings. Nobody sees anybody else's."],
+      ["App lock", "Password, Touch ID or a passkey when it opens, and again after it's been left alone."],
+      ["Private viewing", "Watch with no history, no stats and no saved position."],
+      ["Your files, left alone", "The library is opened read-only. The one exception is renaming a file you mark done, and only if you allow it."],
+    ]} /></div></section>
+  <section class="band raise"><div class="duo"><h2>What goes out, exactly</h2><div class="stack">
+    <p class="lead">Your videos and photos are never uploaded. With no API keys added, Arc Light doesn't look anything up online.</p>
+    <p class="lead">Add a StashDB key and it sends the scene you're looking up. If you follow muses or studios, it also refreshes their release lists from StashDB about once a week. Add a ThePornDB key and it sends a video's title, studio and date to find its chapters.</p>
+    <h3>What it doesn't protect against</h3>
+    <p class="lead">Discreet mode is a screen, not encryption, and the database and backups aren't encrypted. Someone who can use your computer's files could read them. It's also made for your home network, not the open internet.</p>
+    <a class="more" href={blob("SECURITY.md")}>Read the full security model</a></div></div></section>
+</Feature>

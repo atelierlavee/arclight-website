@@ -1,0 +1,10 @@
+---
+interface Props { size?: string }
+const { size = "1.75rem" } = Astro.props;
+---
+<span class="wordmark" style={`font-size:${size}`} translate="no"><span class="sr-only">Arc Light</span><span aria-hidden="true">arc<b>light</b></span></span>
+<style is:global>
+  .wordmark{font-weight:900;letter-spacing:-.045em;line-height:1;color:#fff;white-space:nowrap}
+  .wordmark b{font-weight:900;background:linear-gradient(90deg,#ff2d95,#b026ff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>

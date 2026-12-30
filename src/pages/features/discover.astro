@@ -1,0 +1,17 @@
+---
+import Feature from "../../layouts/Feature.astro"; import Points from "../../components/Points.astro"; import Mood from "../../components/screens/Mood.astro"; import Map from "../../components/screens/Map.astro"; import Channels from "../../components/screens/Channels.astro";
+---
+<Feature title="Discover your own library by mood and taste" description="Arc Light learns your taste and picks for tonight's mood, draws your whole adult library as a map, plays it as live channels, and follows new releases on StashDB." heading="There's always something worth coming back for." lead="Set tonight's mood and your own library rearranges itself around it. Try one.">
+  <Mood slot="screen" />
+  <section class="band raise"><div class="duo flip"><div class="stack"><h2>Your whole library on one map</h2><p class="lead">Every video is a dot, with the most alike side by side, gathered into named regions. Zoom in and the dots become posters. Colour it by your taste, or by what you've left unexplored.</p></div><Map /></div></section>
+  <section class="band"><div class="duo"><div class="stack"><h2>Or stop choosing</h2><p class="lead">Channels plays your library like live TV, always part-way through something. Any muse, studio or tag can be a channel. Moments does the same in short stretches, one swipe at a time. Neither goes in your history.</p></div><Channels /></div></section>
+  <section class="band raise"><div><h2>Never miss what they do next</h2>
+    <Points items={[
+      ["A taste that's yours", "It learns from ratings, fire marks, and what you finish and rewatch. Every pick says why. Not for me teaches it, and you can start it over."],
+      ["Follow muses and studios", "Their videos come forward in your library, and their new releases appear in your Feed."],
+      ["Wanted and the release calendar", "Scenes on StashDB from muses you follow, at studios you collect, that you don't have yet. It lists them; it doesn't download them."],
+      ["Best bits", "Your favourite chapters and most replayed moments, back to back."],
+      ["Muse of the week", "Each week, one muse takes a place on Home."],
+      ["Surprise me", "Can't decide? Let it."],
+    ]} /></div></section>
+</Feature>
