@@ -3,7 +3,7 @@ import starlight from "@astrojs/starlight";
 
 // The one place the site's address is set. Change it here once it's live
 // under another name: links in the sitemap and link previews follow.
-const SITE = "https://arclight-app.pages.dev";
+const SITE = "https://arclight-website-5y5.pages.dev";
 
 export default defineConfig({
   site: SITE,

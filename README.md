@@ -31,7 +31,7 @@ screenshots of a real library.
 1. Push this folder to a GitHub repository.
 2. In the [Cloudflare dashboard](https://dash.cloudflare.com), create a **Pages** project and connect that repository.
 3. Set the build command to `npm run build` and the output directory to `dist`.
-4. The project's name becomes the address: `arclight-app` gives `arclight-app.pages.dev`.
+4. Cloudflare makes the address from the project's name. The site is at <https://arclight-website-5y5.pages.dev>.
 5. If the address is different, change `SITE` at the top of `astro.config.mjs` and push.
 
 Every push to the main branch then updates the site.
